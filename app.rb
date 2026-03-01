@@ -29,7 +29,7 @@ class App < Sinatra::Base
     p = Axlsx::Package.new
     wb = p.workbook
     wb.add_worksheet(:name => "FINAL_PO") do |sheet|
-      sheet.add_row [:Title, :Color_Ways, :Size_Card]
+      sheet.add_row [:Title, :Fabric, :Color_Ways, :Size_Card]
       pptx_data.each do |row|
         title = row[:title] || ''
         color_ways = row[:color_ways] || []
@@ -46,7 +46,7 @@ class App < Sinatra::Base
     end
 
     # Safe file to public folder
-    excel_filename = "output_#{Time.now.to_i}.xlsx"
+    excel_filename = "PO_#{Time.now.to_i}.xlsx"
     p.serialize("public/#{excel_filename}")
 
     # redirect to results page
